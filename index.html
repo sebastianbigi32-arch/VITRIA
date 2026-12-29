@@ -1,183 +1,284 @@
-<! DOCTYPE html>
-<html lang="es" data-theme="light" data-accent="green">
-<Cabeza>
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
   <meta charset="UTF-8">
-  <metaname="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <Título>VITRIA — Todo lo que buscás. En un solo lugar.</Título>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>VITRIA — Todo lo que buscás. En un solo lugar.</title>
 
-  <!-- PWA y Tema -->
+  <!-- PWA y Tema (Verde Clásico fijo) -->
   <link rel="manifest" href="manifest.json">
-  <meta nombre="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#1f7a4c">
   <link rel="icon" type="image/png" href="icon-192.png">
 
-  <!-- Soporte App en iPhone (Safari) -->
+  <!-- Soporte App en iPhone / Safari -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta nombre="apple-mobile-web-app-title" content="VITRIA">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="VITRIA">
   <link rel="apple-touch-icon" href="icon-192.png">
 
-  <!-- Fuente limpia -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
-</Cabeza>
-<Cuerpo>
+</head>
+<body>
 
-  <!-- BARRA SUPERIOR (PC y Celular) -->
+  <!-- BARRA SUPERIOR -->
   <header class="topbar">
     <div class="topbar-left">
-      <clase div="brand">
-        <img src="icon-192.png" alt="Logo VITRIA" class="brand-logo" onerror="this.style.display='none'">
-        <span class="brand-name">PANTALLA DE CRISTAL</tramo>
-      </div>
+      <button class="icon-btn desktop-only" id="sidebarToggle" type="button" title="Contraer o expandir menú" aria-label="Contraer o expandir menú">
+        ☰
+      </button>
+      <button class="brand-btn" id="brandHomeBtn" type="button" title="Volver al inicio">
+        <img src="icon-192.png" alt="Logo VITRIA" class="brand-logo">
+        <span class="brand-name">VITRIA</span>
+      </button>
     </div>
 
     <div class="search-wrapper">
-      <span class="search-icon">🔍</tramo>
-      <tipo de entrada="text" id=marcador de posición "searchInput"="Buscar productos o comercios..." autocompletado="off">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="searchInput" placeholder="Buscar productos, comercios o emprendimientos..." autocomplete="off">
     </div>
 
-    <clase div="barra superior derecha">
-      <button class="city-btn" id="cityBtn" title="Cambiar ciudad">
-        <tramo>📍</tramo>
-        <span id="cityName">Mi ciudad</tramo>
-        <span class="chevron">▾</tramo>
-      </botón>
-      <button class="icon-btn" id="themeToggle" title="Cambiar modo claro/oscuro">🌙</botón>
-      <button class="icon-btn" id="notifBtn" title="Notificaciones">🔔</botón>
-      <button class="icon-btn desktop-only" id="favTopBtn" title="Favorites">♡</botón>
-      <button class="icon-btn desktop-only" id="userTopBtn" title="Mi cuenta">👤</botón>
+    <div class="topbar-right">
+      <button class="city-btn" id="cityBtn" type="button" title="Cambiar ciudad">
+        <span>📍</span>
+        <span id="cityName">General Villegas</span>
+        <span class="chevron">▾</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" type="button" title="Modo claro / oscuro" aria-label="Modo claro / oscuro">🌙</button>
+      <button class="icon-btn" id="notifBtn" type="button" title="Notificaciones" aria-label="Notificaciones">🔔</button>
+      <button class="icon-btn desktop-only" id="favTopBtn" type="button" title="Favoritos" aria-label="Favoritos">♡</button>
+      <button class="icon-btn desktop-only" id="publishTopBtn" type="button" title="Publicar emprendimiento">＋</button>
     </div>
-  </encabezado>
+  </header>
 
   <!-- CONTENEDOR PRINCIPAL -->
-  <div class="app-layout">
+  <div class="app-layout" id="appLayout">
 
-    <!-- MENÚ LATERAL (Solo PC) -->
-    <Aparte clase="barra lateral">
+    <!-- BARRA LATERAL FIJA Y COLAPSABLE (PC / Mac) -->
+    <aside class="sidebar" id="sidebar" aria-label="Menú principal">
       <nav class="side-nav">
-        <button class="side-link active" data-section="inicio">🏠 <tramo>Inicio</tramo></botón>
-        <button class="side-link" data-section="categorias">⊞ <tramo>Categorías</tramo></botón>
-        <button class="side-link" data-section="ofertas">🏷️ <tramo>Ofertas</tramo></botón>
-        <button class="side-link" data-section="comercios">🏪 <tramo>Comercios</tramo></botón>
-        <button class="side-link" data-section="favoritos">♡ <tramo>Favoritos</tramo></botón>
-        <button class="side-link" data-section="cuenta">👤 <tramo>Mi cuenta</tramo></botón>
-      </ninguno>
+        <button class="side-link active" data-section="inicio" type="button">
+          <span class="nav-glyph">🏠</span>
+          <span class="nav-label">Inicio</span>
+        </button>
+        <button class="side-link" data-section="categorias" type="button">
+          <span class="nav-glyph">⊞</span>
+          <span class="nav-label">Categorías</span>
+        </button>
+        <button class="side-link" data-section="ofertas" type="button">
+          <span class="nav-glyph">🏷️</span>
+          <span class="nav-label">Ofertas</span>
+        </button>
+        <button class="side-link" data-section="comercios" type="button">
+          <span class="nav-glyph">🏪</span>
+          <span class="nav-label">Comercios</span>
+        </button>
+        <button class="side-link" data-section="favoritos" type="button">
+          <span class="nav-glyph">♡</span>
+          <span class="nav-label">Favoritos</span>
+        </button>
+        <button class="side-link" data-section="cuenta" type="button">
+          <span class="nav-glyph">👤</span>
+          <span class="nav-label">Mi cuenta</span>
+        </button>
+      </nav>
 
-      <!-- Selector de Temas de color -->
-      <div class="theme-picker">
-        <p clase="theme-title">Temas de color</p>
-        <clase div="swatches">
-          <button class="swatch active" data-accent="green" style="background:#10b981;"  title="Verde Clásico"></botón>
-          <button class="swatch" data-accent="blue" style="background:#2563eb;"  título="Azul Moderno"></botón>
-          <button class="swatch" data-accent="violet" style="background:#7c3aed;"  title="Violeta Premium"></botón>
-          <button class="swatch" data-accent="orange" style="background:#f97316;"  título="Naranja Dynamic"></botón>
-        </div>
+      <div class="sidebar-footer">
+        <div class="mode-pill" id="sidebarModeLabel">Modo: Visitante</div>
+        <button class="primary-btn full-width" id="sidebarPublishBtn" type="button">
+          Publicar emprendimiento
+        </button>
       </div>
-    </Aparte>
+    </aside>
 
-    <!-- CONTENIDO -->
-    <main class="main-content">
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content" id="mainContent">
 
       <!-- Buscador móvil -->
       <div class="mobile-search">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="mobileSearchInput" placeholder="Buscar en VITRIA...">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="mobileSearchInput" placeholder="Buscar en VITRIA..." autocomplete="off">
       </div>
 
-      <!-- HERO BANNER -->
-      <section class="hero-banner">
-        <div class="hero-overlay"></div>
-        <div class="hero-text">
-          <span class="hero-tag">VITRIA</span>
-          <h1>Todo lo que buscás.<br>En un solo lugar.</h1>
-          <button class="hero-btn" onclick="document.getElementById('ofertasSection').scrollIntoView({behavior:'smooth'})">
-            Explorar ahora →
-          </button>
-        </div>
-      </section>
+      <!-- VISTA: INICIO -->
+      <div class="view-panel active" id="view-inicio">
+        <!-- Hero principal -->
+        <section class="hero-banner">
+          <div class="hero-content">
+            <span class="hero-kicker">VITRIA · GENERAL VILLEGAS Y REGIÓN</span>
+            <h1>Todo lo que buscás.<br>En un solo lugar.</h1>
+            <div class="hero-actions">
+              <button class="hero-btn" id="heroExploreBtn" type="button">Explorar feed →</button>
+              <button class="hero-ghost-btn" id="heroPublishBtn" type="button">Sumar mi negocio</button>
+            </div>
+          </div>
+        </section>
 
-      <!-- ACCESOS RÁPIDOS (Solo Celular) -->
-      <section class="quick-actions mobile-only">
-        <button class="quick-item" data-filter="todos">
-          <span class="quick-icon">🛒</span>
-          <span>Compras</span>
-        </button>
-        <button class="quick-item" data-filter="ofertas">
-          <span class="quick-icon">🏷️</span>
-          <span>Ofertas</span>
-        </button>
-        <button class="quick-item" data-filter="comercios">
-          <span class="quick-icon">🏪</span>
-          <span>Comercios</span>
-        </button>
-        <button class="quick-item" id="moreThemesBtn">
-          <span class="quick-icon">🎨</span>
-          <span>Temas</span>
-        </button>
-      </section>
+        <!-- Carrusel horizontal de promociones -->
+        <section class="section-block" id="promosSection">
+          <div class="section-header">
+            <h2>Promociones destacadas</h2>
+            <span class="section-hint">Deslizá →</span>
+          </div>
+          <div class="promo-carousel" id="promoCarousel" aria-label="Carrusel de promociones"></div>
+        </section>
 
-      <!-- CATEGORÍAS DESTACADAS -->
-      <section class="section-block" id="categoriasSection">
+        <!-- Categorías destacadas -->
+        <section class="section-block" id="categoriasSection">
+          <div class="section-header">
+            <h2>Categorías destacadas</h2>
+            <button class="link-btn" id="clearCategoryBtn" type="button">Ver todas →</button>
+          </div>
+          <div class="categories-grid" id="categoriesGrid"></div>
+        </section>
+
+        <!-- Feed tipo Instagram de comercios y emprendedores -->
+        <section class="section-block" id="feedSection">
+          <div class="section-header">
+            <h2>Comunidad y emprendimientos</h2>
+            <button class="link-btn" id="openPublishFromFeedBtn" type="button">+ Publicar</button>
+          </div>
+          <div class="feed-stream" id="feedStream"></div>
+        </section>
+      </div>
+
+      <!-- VISTA: CATEGORÍAS -->
+      <div class="view-panel" id="view-categorias">
         <div class="section-header">
-          <h2>Categorías destacadas</h2>
-          <a href="#" class="see-all" onclick="resetFilters(event)">Ver todas →</a>
+          <h2>Todas las categorías</h2>
         </div>
-        <div class="categories-grid" id="categoriesGrid"></div>
-      </section>
-
-      <!-- BANNER OFERTAS DE LA SEMANA -->
-      <section class="promo-strip">
-        <div>
-          <h3>Ofertas de la semana</h3>
-          <p>Descubrí las mejores promos cerca tuyo.</p>
+        <div class="categories-grid" id="allCategoriesGrid"></div>
+        <div class="section-block">
+          <h3 class="subsection-title">Publicaciones filtradas</h3>
+          <div class="feed-stream" id="categoryFilteredFeed"></div>
         </div>
-        <span class="promo-icon">🛍️</span>
-      </section>
+      </div>
 
-      <!-- OFERTAS IMPERDIBLES -->
-      <section class="section-block" id="ofertasSection">
+      <!-- VISTA: OFERTAS -->
+      <div class="view-panel" id="view-ofertas">
         <div class="section-header">
           <h2>Ofertas imperdibles</h2>
-          <a href="#" class="see-all" onclick="resetFilters(event)">Ver todas →</a>
         </div>
-        <div class="products-grid" id="productsGrid"></div>
-      </section>
+        <div class="offers-grid" id="offersGrid"></div>
+      </div>
 
-      <!-- COMERCIOS DESTACADOS -->
-      <section class="section-block" id="comerciosSection">
+      <!-- VISTA: COMERCIOS -->
+      <div class="view-panel" id="view-comercios">
         <div class="section-header">
-          <h2>Comercios destacados</h2>
-          <a href="#" class="see-all" onclick="resetFilters(event)">Ver todos →</a>
+          <h2>Comercios y emprendimientos</h2>
         </div>
         <div class="stores-grid" id="storesGrid"></div>
-      </section>
+      </div>
+
+      <!-- VISTA: FAVORITOS -->
+      <div class="view-panel" id="view-favoritos">
+        <div class="section-header">
+          <h2>Tus favoritos</h2>
+        </div>
+        <div class="feed-stream" id="favoritesList"></div>
+      </div>
+
+      <!-- VISTA: MI CUENTA / ROLES -->
+      <div class="view-panel" id="view-cuenta">
+        <div class="account-card" id="accountCard"></div>
+      </div>
 
     </main>
   </div>
 
-  <!-- BARRA DE NAVEGACIÓN INFERIOR (Solo Celular) -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-section="inicio">
+  <!-- BARRA INFERIOR (Celular) -->
+  <nav class="bottom-nav" aria-label="Navegación inferior">
+    <button class="nav-item active" data-section="inicio" type="button">
       <span class="nav-icon">🏠</span>
       <span>Inicio</span>
     </button>
-    <button class="nav-item" data-section="buscar">
-      <span class="nav-icon">🔍</span>
-      <span>Buscar</span>
+    <button class="nav-item" data-section="comercios" type="button">
+      <span class="nav-icon">🏪</span>
+      <span>Comercios</span>
     </button>
-    <button class="nav-item" data-section="favoritos">
+    <button class="nav-item" id="mobilePublishBtn" type="button">
+      <span class="nav-icon">＋</span>
+      <span>Publicar</span>
+    </button>
+    <button class="nav-item" data-section="favoritos" type="button">
       <span class="nav-icon">♡</span>
       <span>Favoritos</span>
     </button>
-    <button class="nav-item" data-section="cuenta">
+    <button class="nav-item" data-section="cuenta" type="button">
       <span class="nav-icon">👤</span>
       <span>Cuenta</span>
     </button>
   </nav>
+
+  <!-- MODAL: PUBLICAR EMPRENDIMIENTO / PERFIL -->
+  <div class="modal-backdrop" id="publishModal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle">
+      <div class="modal-header">
+        <h3 id="publishModalTitle">Publicar emprendimiento</h3>
+        <button class="icon-btn" id="closePublishModal" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="publishForm" class="modal-form">
+        <label class="field">
+          <span>Nombre del negocio o emprendimiento</span>
+          <input type="text" id="pubBusiness" required maxlength="60" placeholder="Ej: Panadería El Trigal">
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Rubro / Categoría</span>
+            <select id="pubCategory">
+              <option value="gastronomia">Gastronomía</option>
+              <option value="supermercados">Supermercados</option>
+              <option value="ferreterias">Ferreterías</option>
+              <option value="indumentaria">Indumentaria</option>
+              <option value="tecnologia">Tecnología</option>
+              <option value="hogar">Hogar</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Ubicación / Barrio</span>
+            <input type="text" id="pubLocation" maxlength="60" placeholder="Ej: Centro, General Villegas">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Presentación / Descripción (máx. 280 caracteres)</span>
+          <textarea id="pubCaption" rows="3" maxlength="280" required placeholder="Contá qué ofrecés, horarios o promo del día..."></textarea>
+          <small class="char-counter"><span id="charCount">0</span> / 280</small>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Foto de perfil (opcional)</span>
+            <input type="file" id="pubAvatarFile" accept="image/*">
+          </label>
+          <label class="field">
+            <span>Foto de portada / publicación (opcional)</span>
+            <input type="file" id="pubCoverFile" accept="image/*">
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" id="cancelPublishBtn">Cancelar</button>
+          <button type="submit" class="primary-btn">Publicar en VITRIA</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AVISO FORMAL DE APARTADO EN DESARROLLO / CIUDAD -->
+  <div class="modal-backdrop" id="infoModal" hidden>
+    <div class="modal-sheet compact" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">Aviso</h3>
+        <button class="icon-btn" id="closeInfoModal" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+      <div class="modal-actions">
+        <button type="button" class="primary-btn" id="okInfoModal">Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
