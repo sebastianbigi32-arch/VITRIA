@@ -1,287 +1,166 @@
-const categorias = [
-  { id: "Todas", nombre: "Todas", emoji: "✨" },
-  { id: "Supermercados", nombre: "Supermercados", emoji: "🛒" },
-  { id: "Ferreterías", nombre: "Ferreterías", emoji: "🔧" },
-  { id: "Indumentaria", nombre: "Indumentaria", emoji: "👕" },
-  { id: "Tecnología", nombre: "Tecnología", emoji: "💻" },
-  { id: "Hogar", nombre: "Hogar", emoji: "🏠" },
-  { id: "Gastronomía", nombre: "Gastronomía", emoji: "🍽️" },
-  { id: "Servicios", nombre: "Servicios", emoji: "🛠️" }
+const categorías = [
+ { id: 'supermercados', Nombre: 'Supermercados', icono: '🛒' },
+  { id: 'ferreterias', Nombre: 'Ferreterías', icono: '🔧' },
+  { id: 'indumentaria', Nombre: 'Indumentaria', icono: '👕' },
+  { id: 'tecnología', Nombre: 'Tecnología', icono: '💻' },
+  { id: 'hogar', Nombre: 'Hogar', icono: '🏠' },
+  { id: 'gastronomía', Nombre: 'Gastronomía', icono: '🍴' }
 ];
 
-// Datos de ejemplo para el prototipo
 const productos = [
-  {
-    id: 1,
-    nombre: "Parrilla a carbón",
-    comercio: "Ferretería El Oeste",
-    categoria: "Hogar",
-    localidad: "General Villegas",
-    precio: "$89.990",
-    precioViejo: "$112.990",
-    descuento: "-20%",
-    oferta: true,
-    whatsapp: "5493388000001"
-  },
-  {
-    id: 2,
-    nombre: "Zapatillas deportivas",
-    comercio: "Tienda Centro",
-    categoria: "Indumentaria",
-    localidad: "General Villegas",
-    precio: "$69.990",
-    precioViejo: "$99.990",
-    descuento: "-30%",
-    oferta: true,
-    whatsapp: "5493388000002"
-  },
-  {
-    id: 3,
-    nombre: "Taladro Percutor 650W",
-    comercio: "Ferretería El Oeste",
-    categoria: "Ferreterías",
-    localidad: "General Villegas",
-    precio: "$89.500",
-    oferta: false,
-    whatsapp: "5493388000001"
-  },
-  {
-    id: 4,
-    nombre: "Pizza Muzzarella Grande",
-    comercio: "La Esquina",
-    categoria: "Gastronomía",
-    localidad: "General Villegas",
-    precio: "$12.500",
-    oferta: false,
-    whatsapp: "5493388000003"
-  },
-  {
-    id: 5,
-    nombre: "Auriculares Bluetooth",
-    comercio: "Tecno Villegas",
-    categoria: "Tecnología",
-    localidad: "General Villegas",
-    precio: "$28.900",
-    precioViejo: "$35.000",
-    descuento: "-17%",
-    oferta: true,
-    whatsapp: "5493388000004"
-  },
-  {
-    id: 6,
-    nombre: "Combo Despensa Familiar",
-    comercio: "Almacén Don José",
-    categoria: "Supermercados",
-    localidad: "Banderaló",
-    precio: "$21.000",
-    oferta: false,
-    whatsapp: "5493388000006"
-  },
-  {
-    id: 7,
-    nombre: "Silla de Madera Maciza",
-    comercio: "Mueblería del Parque",
-    categoria: "Hogar",
-    localidad: "América",
-    precio: "$45.000",
-    oferta: false,
-    whatsapp: "5493388000005"
-  },
-  {
-    id: 8,
-    nombre: "Mantenimiento de Aires",
-    comercio: "Servicios Clima Regional",
-    categoria: "Servicios",
-    localidad: "Cañada Seca",
-    precio: "Consultar",
-    oferta: false,
-    whatsapp: "5493388000008"
-  }
+ { id: 1, Título: 'Parrilla a carbón', Categoría: 'hogar', Tienda: 'Ferretería Central', descuento: '-20%', precio: '$ 89.990', viejo precio: '112.990 $', emoji: '🍖' },
+  { id: 2, Título: 'Zapatillas deportivas', Categoría: 'indumentaria', Tienda: 'Urban Sport', descuento: '-30%', precio: '69.990 $', viejo precio: '99.990 $', emoji: '👟' },
+  { id: 3, Título: '650W Hammer Drill', Categoría: 'ferreterias', Tienda: 'La Esquina', descuento: '-15%', precio: '54.500 $', viejo precio: '64.000 $', emoji: '🛠️' },
+  { id: 4, Título: 'Auriculares Bluetooth', Categoría: 'tecnología', Tienda: 'Tecno Villegas', descuento: '-25%', precio: '32.990 $', viejo precio: '43.990 $', emoji: '🎧' }
 ];
 
-let categoriaActiva = "Todas";
-let seccionActiva = "inicio";
-let favoritos = JSON.parse(localStorage.getItem("vitria_favs") || "[]");
+const Tiendas = [
+ { Nombre: 'La Esquina', desc: 'Almacén y Perfumería', Valoración: '4.8 (124)', icono: '🏪' },
+  { Nombre: 'Ferretería Central', desc: 'Herramientas y Hogar', Valoración: '4.7 (89)', icono: '🔧' },
+  { Nombre: 'Urban Sport', desc: 'Indumentaria y Calzado', Valoración: '4.9 (210)', icono: '👟' }
+];
 
-const htmlEl = document.documentElement;
-const categoriasGrid = document.getElementById("categoriasGrid");
-const productosGrid = document.getElementById("productosGrid");
-const searchInput = document.getElementById("searchInput");
-const localidadSelect = document.getElementById("localidadSelect");
-const resultadosTitulo = document.getElementById("resultadosTitulo");
-const resultadosContador = document.getElementById("resultadosContador");
-const themeToggle = document.getElementById("themeToggle");
-const themeToggleMobile = document.getElementById("themeToggleMobile");
-const verTodasCat = document.getElementById("verTodasCat");
+Vuelo favoritos = JSON.parse(localStorage.getItem('vitria_favs') || '[]');
+Vuelo activeCategory = 'todos';
 
-function renderCategorias() {
-  categoriasGrid.innerHTML = "";
-  categorias.forEach((cat) => {
-    const btn = document.createElement("button");
-    btn.className = `cat-card ${cat.id === categoriaActiva ? "active" : ""}`;
-    btn.innerHTML = `
-      <span class="cat-emoji">${cat.emoji}</span>
-      <span class="cat-name">${cat.nombre}</span>
-    `;
-    btn.addEventListener("click", () => {
-      categoriaActiva = cat.id;
-      seccionActiva = "inicio";
-      actualizarNavActiva("inicio");
-      renderCategorias();
-      renderProductos();
-    });
-    categoriasGrid.appendChild(btn);
-  });
+// Render Categorías
+función renderCategories() {
+  const cuadrícula = documento.getElementById('categoriesGrid');
+  grid.innerHTML = categories.map(gato => `
+ <div class="category-card ${activeCategory === cat.id ? 'active' : ''}" onclick="filterCategory('${cat.id}')">
+ <span class="category-icon">${cat.icon}</span>
+ <span class="category-name">${cat.name}</span>
+ </div>
+ `).join('');
 }
 
-function toggleFavorito(id) {
-  if (favoritos.includes(id)) {
-    favoritos = favoritos.filter((favId) => favId !== id);
-  } else {
-    favoritos.push(id);
-  }
-  localStorage.setItem("vitria_favs", JSON.stringify(favoritos));
-  renderProductos();
-}
+// Render Ofertas / Productos
+función renderProducts(query = '') {
+  const cuadrícula = documento.getElementById('productsGrid');
+  const q = query.trim().toLowerCase();
 
-function renderProductos() {
-  const texto = searchInput.value.trim().toLowerCase();
-  const localidad = localidadSelect.value;
-
-  let filtrados = productos.filter((item) => {
-    const coincideLocalidad = localidad === "todas" || item.localidad === localidad;
-    const coincideCategoria = categoriaActiva === "Todas" || item.categoria === categoriaActiva;
-    const coincideTexto =
-      item.nombre.toLowerCase().includes(texto) ||
-      item.comercio.toLowerCase().includes(texto) ||
-      item.categoria.toLowerCase().includes(texto);
-
-    return coincideLocalidad && coincideCategoria && coincideTexto;
+  const filtered = products.filter(p => {
+    const matchCat = activeCategory === 'todos' || p.categoría === activaCategoría; const matchSearch = !q || p.title.toLowerCase().includes(q) || p.store.toLowerCase().includes(q);
+    Regreso matchCat && matchSearch;
   });
 
-  if (seccionActiva === "ofertas") {
-    filtrados = filtrados.filter((item) => item.oferta);
-    resultadosTitulo.textContent = "Ofertas imperdibles";
-  } else if (seccionActiva === "favoritos") {
-    filtrados = filtrados.filter((item) => favoritos.includes(item.id));
-    resultadosTitulo.textContent = "Tus favoritos";
-  } else {
-    resultadosTitulo.textContent =
-      categoriaActiva === "Todas"
-        ? "Ofertas imperdibles y productos"
-        : `Categoría: ${categoriaActiva}`;
-  }
+  si (!filtered.length) {
+    grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1;" >No se encontraron ofertas para tu búsqueda.</p>`;
+    Regreso;
+ }
 
-  resultadosContador.textContent = `${filtrados.length} ${filtrados.length === 1 ? "resultado" : "resultados"}`;
-  productosGrid.innerHTML = "";
+grid.innerHTML = filtered.map(p => {
+    const isFav = favorites.includes(p.id);
+    Regreso `
+ <div class="product-card">
+ <div class="product-top">
+ <span class="discount-badge">${p.discount}</span>
+ <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${p.id})" title="Favorito"> ${isFav ? '❤️' : '♡'} </botón>
+ </div>
+ <div class="product-emoji">${p.emoji}</div>
+ <div class="product-title">${p.title}</div>
+ <div class="product-store">${p.store}</div>
+ <div class="price-row">
+ <span class="price-now">${p.price}</span>
+ <span class="price-old">${p.oldPrice}</span>
+ </div>
+ </div>
+ `;
+  }).join('');
+}
 
-  if (filtrados.length === 0) {
-    productosGrid.innerHTML = `
-      <div class="empty-state">
-        No hay productos para mostrar aquí. Probá cambiando el filtro, la localidad o tocando el corazón ♡ en algún producto.
+// Render Comercios
+function renderStores() {
+  const grid = document.getElementById('storesGrid');
+  grid.innerHTML = stores.map(s => `
+    <div class="store-card">
+      <div class="store-avatar">${s.icon}</div>
+      <div class="store-info">
+        <h4>${s.name}</h4>
+        <p>${s.desc}</p>
+        <span class="store-rating">★★★★★ ${s.rating}</span>
       </div>
-    `;
-    return;
+    </div>
+  `).join('');
+}
+
+function filterCategory(catId) {
+  activeCategory = activeCategory === catId ? 'todos' : catId;
+  renderCategories();
+  renderProducts(document.getElementById('searchInput').value || document.getElementById('mobileSearchInput').value);
+}
+
+function resetFilters(e) {
+  if (e) e.preventDefault();
+  activeCategory = 'todos';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('mobileSearchInput').value = '';
+  renderCategories();
+  renderProducts('');
+}
+
+function toggleFav(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(f => f !== id);
+  } else {
+    favorites.push(id);
   }
-
-  filtrados.forEach((item) => {
-    const esFav = favoritos.includes(item.id);
-    const mensaje = encodeURIComponent(
-      `Hola ${item.comercio}, vi "${item.nombre}" en VITRIA y quería consultar.`
-    );
-    const whatsappUrl = `https://wa.me/${item.whatsapp}?text=${mensaje}`;
-
-    const card = document.createElement("article");
-    card.className = "product-card";
-    card.innerHTML = `
-      <div>
-        <div class="card-top">
-          ${item.oferta ? `<span class="badge-oferta">${item.descuento}</span>` : `<span class="badge-rubro">${item.categoria}</span>`}
-          <button class="fav-btn ${esFav ? "saved" : ""}" data-id="${item.id}" title="Guardar en favoritos">
-            ${esFav ? "❤️" : "♡"}
-          </button>
-        </div>
-        <h3>${item.nombre}</h3>
-        <p class="card-comercio">${item.comercio} · ${item.localidad}</p>
-        <div class="price-row">
-          <span class="card-precio">${item.precio}</span>
-          ${item.precioViejo ? `<span class="card-precio-viejo">${item.precioViejo}</span>` : ""}
-        </div>
-      </div>
-      <a class="btn-whatsapp" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">
-        Consultar por WhatsApp
-      </a>
-    `;
-
-    card.querySelector(".fav-btn").addEventListener("click", () => toggleFavorito(item.id));
-    productosGrid.appendChild(card);
-  });
+  localStorage.setItem('vitria_favs', JSON.stringify(favorites));
+  renderProducts(document.getElementById('searchInput').value || document.getElementById('mobileSearchInput').value);
 }
 
-function actualizarNavActiva(seccion) {
-  document.querySelectorAll(".nav-item, .bottom-item").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.section === seccion);
-  });
-}
+// Buscadores
+['searchInput', 'mobileSearchInput'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', e => renderProducts(e.target.value));
+});
 
-document.querySelectorAll(".nav-item, .bottom-item").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const sec = btn.dataset.section;
-    if (sec === "buscar") {
-      searchInput.focus();
-      return;
-    }
-    if (sec === "cuenta") {
-      alert("Próximamente: acá los compradores y comerciantes van a poder iniciar sesión en VITRIA.");
-      return;
-    }
-    seccionActiva = sec;
-    if (sec === "inicio") {
-      categoriaActiva = "Todas";
-    }
-    actualizarNavActiva(sec);
-    renderCategorias();
-    renderProductos();
+// Modo Claro / Oscuro
+const themeToggle = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('vitria_theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+themeToggle.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('vitria_theme', next);
+  themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+});
+
+// Temas de color (Verde, Azul, Violeta, Naranja)
+const accents = ['green', 'blue', 'violet', 'orange'];
+const savedAccent = localStorage.getItem('vitria_accent') || 'green';
+document.documentElement.setAttribute('data-accent', savedAccent);
+
+document.querySelectorAll('.swatch').forEach(btn => {
+  btn.classList.toggle('active', btn.dataset.accent === savedAccent);
+  btn.addEventListener('click', () => {
+    const acc = btn.dataset.accent;
+    document.documentElement.setAttribute('data-accent', acc);
+    localStorage.setItem('vitria_accent', acc);
+    document.querySelectorAll('.swatch').forEach(b => b.classList.toggle('active', b === btn));
   });
 });
 
-verTodasCat.addEventListener("click", () => {
-  categoriaActiva = "Todas";
-  seccionActiva = "inicio";
-  renderCategorias();
-  renderProductos();
-});
-
-// Cambio de modo claro / oscuro
-function toggleTheme() {
-  const actual = htmlEl.getAttribute("data-theme");
-  const nuevo = actual === "claro" ? "oscuro" : "claro";
-  htmlEl.setAttribute("data-theme", nuevo);
-  themeToggle.textContent = nuevo === "oscuro" ? "☀️ Modo claro" : "🌙 Modo oscuro";
-  themeToggleMobile.textContent = nuevo === "oscuro" ? "☀️" : "🌙";
+// Botón "Temas" en celular (rota los 4 colores)
+const moreThemesBtn = document.getElementById('moreThemesBtn');
+if (moreThemesBtn) {
+  moreThemesBtn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-accent');
+    const next = accents[(accents.indexOf(current) + 1) % accents.length];
+    document.documentElement.setAttribute('data-accent', next);
+    localStorage.setItem('vitria_accent', next);
+  });
 }
 
-themeToggle.addEventListener("click", toggleTheme);
-themeToggleMobile.addEventListener("click", toggleTheme);
-
-// Cambio de tema de color
-document.querySelectorAll(".dot").forEach((dot) => {
-  dot.addEventListener("click", () => {
-    document.querySelectorAll(".dot").forEach((d) => d.classList.remove("active"));
-    dot.classList.add("active");
-    htmlEl.setAttribute("data-accent", dot.dataset.accent);
-  });
-});
-
-searchInput.addEventListener("input", renderProductos);
-localidadSelect.addEventListener("change", renderProductos);
-
-renderCategorias();
-renderProductos();
+// Registrar Service Worker (PWA)
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js')
-      .then(() => console.log('Service Worker de VITRIA registrado'))
-      .catch((err) => console.error('Error al registrar SW:', err));
-  });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+// Inicializar
+renderCategories();
+renderProducts();
+renderStores();

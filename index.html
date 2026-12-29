@@ -1,137 +1,181 @@
-<!DOCTYPE html>
-<html lang="es" data-theme="claro" data-accent="verde">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VITRIA — Todo lo que buscás. En un solo lugar.</title>
+<! DOCTYPE html>
+<html lang="es" data-theme="light" data-accent="green">
+<Cabeza>
+  <meta charset="UTF-8">
+  <metaname="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <Título>VITRIA — Todo lo que buscás. En un solo lugar.</Título>
+
+  <!-- PWA y Tema -->
   <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1f7a4c">
-  <link rel="stylesheet" href="style.css" />
-  <!-- Configuración para que funcione como App en iPhone (Safari) -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta nombre="apple-mobile-web-app-title" content="VITRIA">
-<link rel="apple-touch-icon" href="icon-192.png">
-</head>
-<body>
-  <div class="app-shell">
-    <!-- Menú lateral (PC) -->
-    <aside class="sidebar">
-      <div class="brand">
-        <span class="brand-icon" aria-hidden="true">W</span>
-        <span class="brand-logo">VITRIA</span>
+  <meta nombre="theme-color" content="#0f766e">
+  <link rel="icon" type="image/png" href="icon-192.png">
+
+  <!-- Soporte App en iPhone (Safari) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta nombre="apple-mobile-web-app-title" content="VITRIA">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <!-- Fuente limpia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</Cabeza>
+<Cuerpo>
+
+  <!-- BARRA SUPERIOR (PC y Celular) -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <clase div="brand">
+        <img src="icon-192.png" alt="Logo VITRIA" class="brand-logo" onerror="this.style.display='none'">
+        <span class="brand-name">PANTALLA DE CRISTAL</tramo>
       </div>
-
-      <nav class="side-nav" aria-label="Menú principal">
-        <button class="nav-item active" data-section="inicio">
-          <span class="icon">🏠</span><span>Inicio</span>
-        </button>
-        <button class="nav-item" data-section="categorias">
-          <span class="icon">▦</span><span>Categorías</span>
-        </button>
-        <button class="nav-item" data-section="ofertas">
-          <span class="icon">🏷️</span><span>Ofertas</span>
-        </button>
-        <button class="nav-item" data-section="comercios">
-          <span class="icon">🏪</span><span>Comercios</span>
-        </button>
-        <button class="nav-item" data-section="favoritos">
-          <span class="icon">♡</span><span>Favoritos</span>
-        </button>
-        <button class="nav-item" data-section="cuenta">
-          <span class="icon">👤</span><span>Mi cuenta</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-theme">
-        <p class="theme-label">Temas de color</p>
-        <div class="accent-dots">
-          <button class="dot dot-verde active" data-accent="verde" title="Verde Clásico"></button>
-          <button class="dot dot-azul" data-accent="azul" title="Azul Moderno"></button>
-          <button class="dot dot-violeta" data-accent="violeta" title="Violeta Premium"></button>
-          <button class="dot dot-naranja" data-accent="naranja" title="Naranja Dynamic"></button>
-        </div>
-        <button id="themeToggle" class="theme-toggle">🌙 Modo oscuro</button>
-      </div>
-    </aside>
-
-    <!-- Contenido principal -->
-    <div class="main-area">
-      <header class="topbar">
-        <div class="mobile-brand">
-          <span class="brand-icon" aria-hidden="true">W</span>
-          <span class="brand-logo">VITRIA</span>
-        </div>
-
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="Buscar productos o comercios..."
-            aria-label="Buscar productos o comercios"
-          />
-        </div>
-
-        <div class="topbar-actions">
-          <select id="localidadSelect" class="localidad-select" aria-label="Seleccionar localidad">
-            <option value="todas">Todas las ciudades</option>
-            <option value="General Villegas" selected>📍 General Villegas</option>
-            <option value="América">📍 América</option>
-            <option value="Banderaló">📍 Banderaló</option>
-            <option value="Piedritas">📍 Piedritas</option>
-            <option value="Cañada Seca">📍 Cañada Seca</option>
-          </select>
-          <button class="icon-btn mobile-only" id="themeToggleMobile" title="Cambiar modo">🌙</button>
-        </div>
-      </header>
-
-      <main class="content">
-        <!-- Banner principal -->
-        <section class="hero-banner">
-          <div class="hero-overlay">
-            <span class="hero-kicker">VITRIA</span>
-            <h1>Todo lo que buscás.<br />En un solo lugar.</h1>
-            <p class="hero-sub">De Villegas para toda la región</p>
-            <a href="#catalogo" class="hero-btn">Explorar ahora →</a>
-          </div>
-        </section>
-
-        <!-- Categorías destacadas -->
-        <section class="section">
-          <div class="section-header">
-            <h2>Categorías destacadas</h2>
-            <button class="link-btn" id="verTodasCat">Ver todas →</button>
-          </div>
-          <div id="categoriasGrid" class="categorias-grid"></div>
-        </section>
-
-        <!-- Catálogo / Ofertas -->
-        <section class="section" id="catalogo">
-          <div class="section-header">
-            <h2 id="resultadosTitulo">Ofertas imperdibles y productos</h2>
-            <span id="resultadosContador" class="contador"></span>
-          </div>
-          <div id="productosGrid" class="productos-grid"></div>
-        </section>
-      </main>
     </div>
+
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</tramo>
+      <tipo de entrada="text" id=marcador de posición "searchInput"="Buscar productos o comercios..." autocompletado="off">
+    </div>
+
+    <clase div="barra superior derecha">
+      <button class="city-btn" id="cityBtn" title="Cambiar ciudad">
+        <tramo>📍</tramo>
+        <span id="cityName">Mi ciudad</tramo>
+        <span class="chevron">▾</tramo>
+      </botón>
+      <button class="icon-btn" id="themeToggle" title="Cambiar modo claro/oscuro">🌙</botón>
+      <button class="icon-btn" id="notifBtn" title="Notificaciones">🔔</botón>
+      <button class="icon-btn desktop-only" id="favTopBtn" title="Favorites">♡</botón>
+      <button class="icon-btn desktop-only" id="userTopBtn" title="Mi cuenta">👤</botón>
+    </div>
+  </encabezado>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="app-layout">
+
+    <!-- MENÚ LATERAL (Solo PC) -->
+    <Aparte clase="barra lateral">
+      <nav class="side-nav">
+        <button class="side-link active" data-section="inicio">🏠 <tramo>Inicio</tramo></botón>
+        <button class="side-link" data-section="categorias">⊞ <tramo>Categorías</tramo></botón>
+        <button class="side-link" data-section="ofertas">🏷️ <tramo>Ofertas</tramo></botón>
+        <button class="side-link" data-section="comercios">🏪 <tramo>Comercios</tramo></botón>
+        <button class="side-link" data-section="favoritos">♡ <tramo>Favoritos</tramo></botón>
+        <button class="side-link" data-section="cuenta">👤 <tramo>Mi cuenta</tramo></botón>
+      </ninguno>
+
+      <!-- Selector de Temas de color -->
+      <div class="theme-picker">
+        <p clase="theme-title">Temas de color</p>
+        <clase div="swatches">
+          <button class="swatch active" data-accent="green" style="background:#10b981;"  title="Verde Clásico"></botón>
+          <button class="swatch" data-accent="blue" style="background:#2563eb;"  título="Azul Moderno"></botón>
+          <button class="swatch" data-accent="violet" style="background:#7c3aed;"  title="Violeta Premium"></botón>
+          <button class="swatch" data-accent="orange" style="background:#f97316;"  título="Naranja Dynamic"></botón>
+        </div>
+      </div>
+    </Aparte>
+
+    <!-- CONTENIDO -->
+    <main class="main-content">
+
+      <!-- Buscador móvil -->
+      <div class="mobile-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="mobileSearchInput" placeholder="Buscar en VITRIA...">
+      </div>
+
+      <!-- HERO BANNER -->
+      <section class="hero-banner">
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+          <span class="hero-tag">VITRIA</span>
+          <h1>Todo lo que buscás.<br>En un solo lugar.</h1>
+          <button class="hero-btn" onclick="document.getElementById('ofertasSection').scrollIntoView({behavior:'smooth'})">
+            Explorar ahora →
+          </button>
+        </div>
+      </section>
+
+      <!-- ACCESOS RÁPIDOS (Solo Celular) -->
+      <section class="quick-actions mobile-only">
+        <button class="quick-item" data-filter="todos">
+          <span class="quick-icon">🛒</span>
+          <span>Compras</span>
+        </button>
+        <button class="quick-item" data-filter="ofertas">
+          <span class="quick-icon">🏷️</span>
+          <span>Ofertas</span>
+        </button>
+        <button class="quick-item" data-filter="comercios">
+          <span class="quick-icon">🏪</span>
+          <span>Comercios</span>
+        </button>
+        <button class="quick-item" id="moreThemesBtn">
+          <span class="quick-icon">🎨</span>
+          <span>Temas</span>
+        </button>
+      </section>
+
+      <!-- CATEGORÍAS DESTACADAS -->
+      <section class="section-block" id="categoriasSection">
+        <div class="section-header">
+          <h2>Categorías destacadas</h2>
+          <a href="#" class="see-all" onclick="resetFilters(event)">Ver todas →</a>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </section>
+
+      <!-- BANNER OFERTAS DE LA SEMANA -->
+      <section class="promo-strip">
+        <div>
+          <h3>Ofertas de la semana</h3>
+          <p>Descubrí las mejores promos cerca tuyo.</p>
+        </div>
+        <span class="promo-icon">🛍️</span>
+      </section>
+
+      <!-- OFERTAS IMPERDIBLES -->
+      <section class="section-block" id="ofertasSection">
+        <div class="section-header">
+          <h2>Ofertas imperdibles</h2>
+          <a href="#" class="see-all" onclick="resetFilters(event)">Ver todas →</a>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </section>
+
+      <!-- COMERCIOS DESTACADOS -->
+      <section class="section-block" id="comerciosSection">
+        <div class="section-header">
+          <h2>Comercios destacados</h2>
+          <a href="#" class="see-all" onclick="resetFilters(event)">Ver todos →</a>
+        </div>
+        <div class="stores-grid" id="storesGrid"></div>
+      </section>
+
+    </main>
   </div>
 
-  <!-- Navegación inferior (Celular) -->
-  <nav class="bottom-nav" aria-label="Navegación móvil">
-    <button class="bottom-item active" data-section="inicio">
-      <span class="icon">🏠</span><span>Inicio</span>
+  <!-- BARRA DE NAVEGACIÓN INFERIOR (Solo Celular) -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-section="inicio">
+      <span class="nav-icon">🏠</span>
+      <span>Inicio</span>
     </button>
-    <button class="bottom-item" data-section="buscar">
-      <span class="icon">🔍</span><span>Buscar</span>
+    <button class="nav-item" data-section="buscar">
+      <span class="nav-icon">🔍</span>
+      <span>Buscar</span>
     </button>
-    <button class="bottom-item" data-section="favoritos">
-      <span class="icon">♡</span><span>Favoritos</span>
+    <button class="nav-item" data-section="favoritos">
+      <span class="nav-icon">♡</span>
+      <span>Favoritos</span>
     </button>
-    <button class="bottom-item" data-section="cuenta">
-      <span class="icon">👤</span><span>Cuenta</span>
+    <button class="nav-item" data-section="cuenta">
+      <span class="nav-icon">👤</span>
+      <span>Cuenta</span>
     </button>
   </nav>
 
