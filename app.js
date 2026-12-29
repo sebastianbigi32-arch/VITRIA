@@ -278,3 +278,10 @@ localidadSelect.addEventListener("change", renderProductos);
 
 renderCategorias();
 renderProductos();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('Service Worker de VITRIA registrado'))
+      .catch((err) => console.error('Error al registrar SW:', err));
+  });
+}
