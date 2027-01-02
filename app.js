@@ -70,18 +70,18 @@ grid.innerHTML = filtered.map(p => {
 }
 
 // Render Comercios
-function renderStores() {
-  const grid = document.getElementById('storesGrid');
+función renderStores() {
+  const cuadrícula = documento.getElementById('storesGrid');
   grid.innerHTML = stores.map(s => `
-    <div class="store-card">
-      <div class="store-avatar">${s.icon}</div>
-      <div class="store-info">
-        <h4>${s.name}</h4>
-        <p>${s.desc}</p>
-        <span class="store-rating">★★★★★ ${s.rating}</span>
-      </div>
-    </div>
-  `).join('');
+ <div class="store-card">
+ <div class="store-avatar">${s.icon}</div>
+ <div class="store-info">
+ <h4>${s.name}</h4>
+ <p>${s.desc}</p>
+ <span class="store-rating">★★★★★ ${s.rating}</span>
+ </div>
+ </div>
+ `).join('');
 }
 
 function filterCategory(catId) {
